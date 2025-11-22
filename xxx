@@ -1,33 +1,28 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>NORM Intelligence Platform - Professional Edition</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { 
+        body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
             min-height: 100vh;
         }
-        
-        /* Building Type Colors */
         .building-office { background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%); }
         .building-residential { background: linear-gradient(135deg, #10B981 0%, #059669 100%); }
         .building-house { background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%); }
         .building-apartment { background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%); }
         .building-commercial { background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%); }
         .building-industrial { background: linear-gradient(135deg, #6B7280 0%, #4B5563 100%); }
-        
-        /* 3D Building */
+
         .building-3d {
             transform-style: preserve-3d;
             transform: rotateX(-15deg) rotateY(25deg);
-            transition: none;
         }
-        
         .floor-3d {
             position: relative;
             margin: 4px 0;
@@ -36,14 +31,12 @@
             transition: all 0.3s ease;
             cursor: pointer;
         }
-        
         .floor-3d:hover {
             transform: translateX(-12px) translateZ(20px) scale(1.08);
             box-shadow: 0 10px 25px rgba(0,0,0,0.25);
             filter: brightness(1.15);
             z-index: 20;
         }
-        
         .floor-3d::before {
             content: '';
             position: absolute;
@@ -54,28 +47,19 @@
             pointer-events: none;
             border-radius: 4px;
         }
-        
-        .floor-3d:hover::before {
-            opacity: 1;
-        }
-        
-        /* Cards */
+        .floor-3d:hover::before { opacity: 1; }
+
         .card {
             background: white;
             border-radius: 16px;
             box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
         }
-        
-        .card-hover {
-            transition: all 0.3s ease;
-        }
-        
+        .card-hover { transition: all 0.3s ease; }
         .card-hover:hover {
             box-shadow: 0 12px 28px rgba(0,0,0,0.12), 0 8px 12px rgba(0,0,0,0.08);
             transform: translateY(-2px);
         }
-        
-        /* Tabs */
+
         .tab-button {
             padding: 12px 24px;
             border-radius: 12px 12px 0 0;
@@ -86,76 +70,55 @@
             cursor: pointer;
             transition: all 0.3s ease;
         }
-        
         .tab-button.active {
             background: white;
             color: #1f2937;
             box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
         }
-        
-        .tab-content {
-            display: none;
-        }
-        
+        .tab-content { display: none; }
         .tab-content.active {
             display: block;
             animation: fadeIn 0.3s ease;
         }
-        
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        
-        /* Analysis Bars */
+
         .analysis-bar {
             height: 8px;
             background: #e5e7eb;
             border-radius: 4px;
             overflow: hidden;
         }
-        
-        .analysis-fill {
-            height: 100%;
-            border-radius: 4px;
-            transition: width 0.5s ease;
-        }
-        
+        .analysis-fill { height: 100%; border-radius: 4px; transition: width 0.5s ease; }
         .risk-critical { background: linear-gradient(90deg, #ef4444, #dc2626); }
         .risk-high { background: linear-gradient(90deg, #f97316, #ea580c); }
         .risk-medium { background: linear-gradient(90deg, #eab308, #ca8a04); }
         .risk-low { background: linear-gradient(90deg, #22c55e, #16a34a); }
-        
-        /* Accordion */
+
         .accordion-content {
             max-height: 0;
             overflow: hidden;
             transition: max-height 0.3s ease;
         }
-        
-        .accordion-content.open {
-            max-height: 800px;
-        }
-        
-        /* Upload Zone */
+        .accordion-content.open { max-height: 800px; }
+
         .upload-zone {
             border: 2px dashed #d1d5db;
             background: linear-gradient(135deg, #fafbfc 0%, #f3f4f6 100%);
             transition: all 0.3s ease;
         }
-        
         .upload-zone:hover {
             border-color: #3b82f6;
             background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
         }
-        
-        /* Unit Grid */
+
         .unit-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
             gap: 8px;
         }
-        
         .unit-box {
             padding: 8px;
             background: #f9fafb;
@@ -164,24 +127,20 @@
             text-align: center;
             transition: all 0.2s ease;
         }
-        
         .unit-box:hover {
             background: #3b82f6;
             color: white;
             transform: scale(1.05);
         }
-        
         .unit-box.occupied {
             background: #fef3c7;
             border-color: #fbbf24;
         }
-        
         .unit-box.vacant {
             background: #d1fae5;
             border-color: #34d399;
         }
-        
-        /* Status Badge */
+
         .status-badge {
             display: inline-flex;
             align-items: center;
@@ -191,244 +150,217 @@
             font-size: 12px;
             font-weight: 600;
         }
-        
-        .status-critical {
-            background: #fee2e2;
-            color: #dc2626;
-        }
-        
-        .status-warning {
-            background: #fef3c7;
-            color: #d97706;
-        }
-        
-        .status-ok {
-            background: #d1fae5;
-            color: #059669;
-        }
-        
-        /* Info Cards */
+        .status-critical { background: #fee2e2; color: #dc2626; }
+        .status-warning { background: #fef3c7; color: #d97706; }
+        .status-ok { background: #d1fae5; color: #059669; }
+
         .info-card {
             padding: 20px;
             border-radius: 12px;
             background: linear-gradient(135deg, #fafbfc 0%, #f3f4f6 100%);
             border: 1px solid #e5e7eb;
         }
-        
         .metric-large {
             font-size: 2.5rem;
             font-weight: 700;
             line-height: 1;
         }
-        
-        /* Professional Header */
         .header-gradient {
             background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
         }
     </style>
 </head>
 <body>
-    <div id="app">
-        <!-- Header -->
-        <header class="header-gradient shadow-lg sticky top-0 z-50">
-            <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-                <div class="flex items-center gap-4">
-                    <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-md">
-                        <svg class="w-7 h-7 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <h1 class="text-2xl font-bold text-white">NORM Intelligence Platform</h1>
-                        <p class="text-xs text-gray-300">Professional Building Compliance Management</p>
-                    </div>
+<div id="app">
+    <!-- Header -->
+    <header class="header-gradient shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-md">
+                    <svg class="w-7 h-7 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                    </svg>
                 </div>
-                <div class="flex items-center gap-4">
-                    <div class="bg-white/10 rounded-lg p-1 backdrop-blur">
-                        <button onclick="setLanguage('de')" id="lang-de" class="px-3 py-1 rounded bg-white/20 text-white text-sm font-medium transition">🇩🇪 DE</button>
-                        <button onclick="setLanguage('en')" id="lang-en" class="px-3 py-1 rounded text-white/60 text-sm font-medium transition">🇬🇧 EN</button>
-                    </div>
-                    <button onclick="showCreateModal()" class="bg-white text-gray-900 px-5 py-2 rounded-lg font-semibold hover:bg-gray-100 transition shadow">
-                        + <span data-lang="createBuilding">Gebäude hinzufügen</span>
+                <div>
+                    <h1 class="text-2xl font-bold text-white">NORM Intelligence Platform</h1>
+                    <p class="text-xs text-gray-300">Professional Building Compliance Management</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="bg-white/10 rounded-lg p-1 backdrop-blur">
+                    <button onclick="setLanguage('de')" id="lang-de"
+                            class="px-3 py-1 rounded bg-white/20 text-white text-sm font-medium transition">🇩🇪 DE
+                    </button>
+                    <button onclick="setLanguage('en')" id="lang-en"
+                            class="px-3 py-1 rounded text-white/60 text-sm font-medium transition">🇬🇧 EN
                     </button>
                 </div>
-            </div>
-        </header>
-
-        <!-- Main Content -->
-        <main class="max-w-7xl mx-auto px-6 py-8">
-            <!-- Buildings Grid -->
-            <div id="buildingsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Buildings will be inserted here -->
-            </div>
-
-            <!-- Building Detail View -->
-            <div id="buildingDetail" class="hidden">
-                <!-- Back Button -->
-                <button onclick="showBuildingsList()" class="mb-6 text-gray-700 font-semibold hover:text-gray-900 flex items-center gap-2 transition">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
-                    </svg>
-                    <span data-lang="backToOverview">Zurück zur Übersicht</span>
+                <button onclick="showCreateModal()"
+                        class="bg-white text-gray-900 px-5 py-2 rounded-lg font-semibold hover:bg-gray-100 transition shadow">
+                    + Gebäude hinzufügen
                 </button>
-                
-                <!-- Top Info Bar -->
-                <div class="grid grid-cols-5 gap-4 mb-8">
-                    <div class="info-card">
-                        <p class="text-sm text-gray-500 mb-2" data-lang="units">Einheiten</p>
-                        <p class="metric-large text-gray-900" id="totalUnits">24</p>
-                        <p class="text-xs text-green-600 mt-1">92% belegt</p>
-                    </div>
-                    <div class="info-card">
-                        <p class="text-sm text-gray-500 mb-2" data-lang="compliance">Compliance</p>
-                        <p class="metric-large text-blue-600" id="complianceScore">74%</p>
-                        <div class="analysis-bar mt-2">
-                            <div class="analysis-fill risk-medium" style="width: 74%"></div>
-                        </div>
-                    </div>
-                    <div class="info-card">
-                        <p class="text-sm text-gray-500 mb-2" data-lang="criticalIssues">Kritisch</p>
-                        <p class="metric-large text-red-600">4</p>
-                        <p class="text-xs text-red-600 mt-1">Sofort handeln</p>
-                    </div>
-                    <div class="info-card">
-                        <p class="text-sm text-gray-500 mb-2" data-lang="monthlyRent">Mieteinnahmen</p>
-                        <p class="metric-large text-green-600">€48K</p>
-                        <p class="text-xs text-gray-600 mt-1">pro Monat</p>
-                    </div>
-                    <div class="info-card">
-                        <p class="text-sm text-gray-500 mb-2" data-lang="nextAction">Nächste Aktion</p>
-                        <p class="text-lg font-bold text-orange-600">Dach-Check</p>
-                        <p class="text-xs text-gray-600 mt-1">in 5 Tagen</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-6 py-8">
+        <!-- Buildings Grid -->
+        <div id="buildingsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Dynamisch befüllt -->
+        </div>
+
+        <!-- Building Detail View -->
+        <div id="buildingDetail" class="hidden">
+            <button onclick="showBuildingsList()"
+                    class="mb-6 text-gray-700 font-semibold hover:text-gray-900 flex items-center gap-2 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M15 19l-7-7 7-7"/>
+                </svg>
+                <span>Zurück zur Übersicht</span>
+            </button>
+
+            <div class="grid grid-cols-5 gap-4 mb-8">
+                <div class="info-card">
+                    <p class="text-sm text-gray-500 mb-2">Einheiten</p>
+                    <p class="metric-large text-gray-900" id="totalUnits">24</p>
+                    <p class="text-xs text-green-600 mt-1">92% belegt</p>
+                </div>
+                <div class="info-card">
+                    <p class="text-sm text-gray-500 mb-2">Compliance</p>
+                    <p class="metric-large text-blue-600" id="complianceScore">74%</p>
+                    <div class="analysis-bar mt-2">
+                        <div class="analysis-fill risk-medium" style="width: 74%"></div>
                     </div>
                 </div>
-
-                <!-- Tabs -->
-                <div class="mb-6">
-                    <div class="flex gap-2 border-b border-gray-200">
-                        <button class="tab-button active" onclick="switchTab('overview')" id="tab-overview">
-                            <span data-lang="overview">Übersicht</span>
-                        </button>
-                        <button class="tab-button" onclick="switchTab('units')" id="tab-units">
-                            <span data-lang="unitsTab">Einheiten</span>
-                        </button>
-                        <button class="tab-button" onclick="switchTab('compliance')" id="tab-compliance">
-                            <span data-lang="complianceTab">Compliance</span>
-                        </button>
-                        <button class="tab-button" onclick="switchTab('costs')" id="tab-costs">
-                            <span data-lang="costsTab">Kosten</span>
-                        </button>
-                        <button class="tab-button" onclick="switchTab('documents')" id="tab-documents">
-                            <span data-lang="documentsTab">Dokumente</span>
-                        </button>
-                    </div>
+                <div class="info-card">
+                    <p class="text-sm text-gray-500 mb-2">Kritisch</p>
+                    <p class="metric-large text-red-600">4</p>
+                    <p class="text-xs text-red-600 mt-1">Sofort handeln</p>
                 </div>
+                <div class="info-card">
+                    <p class="text-sm text-gray-500 mb-2">Mieteinnahmen</p>
+                    <p class="metric-large text-green-600">€48K</p>
+                    <p class="text-xs text-gray-600 mt-1">pro Monat</p>
+                </div>
+                <div class="info-card">
+                    <p class="text-sm text-gray-500 mb-2">Nächste Aktion</p>
+                    <p class="text-lg font-bold text-orange-600">Dach-Check</p>
+                    <p class="text-xs text-gray-600 mt-1">in 5 Tagen</p>
+                </div>
+            </div>
 
-                <!-- Tab Contents -->
-                <!-- Overview Tab -->
-                <div id="content-overview" class="tab-content active">
-                    <div class="grid grid-cols-3 gap-6">
-                        <!-- Building Visualization -->
-                        <div class="card p-6">
-                            <h3 class="text-lg font-bold text-gray-900 mb-4">Gebäude-Visualisierung</h3>
-                            <div id="building3D" style="min-height: 400px;">
-                                <!-- 3D Building will be inserted here -->
+            <!-- Tabs -->
+            <div class="mb-6">
+                <div class="flex gap-2 border-b border-gray-200">
+                    <button class="tab-button active" onclick="switchTab('overview')" id="tab-overview">Übersicht</button>
+                    <button class="tab-button" onclick="switchTab('units')" id="tab-units">Einheiten</button>
+                    <button class="tab-button" onclick="switchTab('compliance')" id="tab-compliance">Compliance</button>
+                    <button class="tab-button" onclick="switchTab('costs')" id="tab-costs">Kosten</button>
+                    <button class="tab-button" onclick="switchTab('documents')" id="tab-documents">Dokumente</button>
+                </div>
+            </div>
+
+            <!-- Overview Tab -->
+            <div id="content-overview" class="tab-content active">
+                <div class="grid grid-cols-3 gap-6">
+                    <!-- Building Visualization -->
+                    <div class="card p-6">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4">Gebäude-Visualisierung</h3>
+                        <div id="building3D" style="min-height: 400px;"></div>
+                        <div id="buildingInfo" class="mt-6 space-y-3"></div>
+                    </div>
+
+                    <!-- Analyse-Empfehlungen -->
+                    <div class="card p-6">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4">Analyse-Empfehlungen</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-sm font-medium text-gray-700">Kellerbereich</span>
+                                    <span class="status-badge status-critical">Kritisch</span>
+                                </div>
+                                <div class="analysis-bar">
+                                    <div class="analysis-fill risk-critical" style="width: 85%"></div>
+                                </div>
+                                <p class="text-xs text-gray-600 mt-1">Feuchtigkeit 85% - Sofort abdichten</p>
                             </div>
-                            <div id="buildingInfo" class="mt-6 space-y-3"></div>
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-sm font-medium text-gray-700">Dachbereich</span>
+                                    <span class="status-badge status-warning">Warnung</span>
+                                </div>
+                                <div class="analysis-bar">
+                                    <div class="analysis-fill risk-high" style="width: 70%"></div>
+                                </div>
+                                <p class="text-xs text-gray-600 mt-1">Isolierung prüfen - Energieverlust</p>
+                            </div>
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-sm font-medium text-gray-700">Fassade</span>
+                                    <span class="status-badge status-warning">Mittel</span>
+                                </div>
+                                <div class="analysis-bar">
+                                    <div class="analysis-fill risk-medium" style="width: 45%"></div>
+                                </div>
+                                <p class="text-xs text-gray-600 mt-1">Kleine Risse - Überwachung</p>
+                            </div>
+                        </div>
+                        <div class="mt-6 p-4 bg-blue-50 rounded-xl border border-blue-200">
+                            <p class="text-sm font-semibold text-blue-900">Empfohlene Inspektion:</p>
+                            <p class="text-xs text-blue-700 mt-1">Keller, Dach, Heizungsraum</p>
+                            <p class="text-xs text-blue-600 mt-2">Termin: 15.02.2024</p>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions & Timeline -->
+                    <div class="space-y-6">
+                        <div class="card p-6">
+                            <h3 class="text-lg font-bold text-gray-900 mb-4">Schnellaktionen</h3>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button class="p-3 bg-blue-50 hover:bg-blue-100 rounded-lg text-center transition">
+                                    <span class="text-2xl">📅</span>
+                                    <p class="text-xs font-medium text-blue-700 mt-1">Inspektion</p>
+                                </button>
+                                <button class="p-3 bg-green-50 hover:bg-green-100 rounded-lg text-center transition">
+                                    <span class="text-2xl">📊</span>
+                                    <p class="text-xs font-medium text-green-700 mt-1">Bericht</p>
+                                </button>
+                                <button class="p-3 bg-purple-50 hover:bg-purple-100 rounded-lg text-center transition">
+                                    <span class="text-2xl">💰</span>
+                                    <p class="text-xs font-medium text-purple-700 mt-1">Angebot</p>
+                                </button>
+                                <button class="p-3 bg-orange-50 hover:bg-orange-100 rounded-lg text-center transition">
+                                    <span class="text-2xl">🔧</span>
+                                    <p class="text-xs font-medium text-orange-700 mt-1">Wartung</p>
+                                </button>
+                            </div>
                         </div>
 
-                        <!-- Analysis Recommendations -->
                         <div class="card p-6">
-                            <h3 class="text-lg font-bold text-gray-900 mb-4">Analyse-Empfehlungen</h3>
-                            <div class="space-y-4">
-                                <div>
-                                    <div class="flex justify-between items-center mb-2">
-                                        <span class="text-sm font-medium text-gray-700">Kellerbereich</span>
-                                        <span class="status-badge status-critical">Kritisch</span>
+                            <h3 class="text-lg font-bold text-gray-900 mb-4">Letzte Aktivitäten</h3>
+                            <div class="space-y-3">
+                                <div class="flex items-start gap-3">
+                                    <div class="w-2 h-2 bg-red-500 rounded-full mt-1.5"></div>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-medium text-gray-800">Brandschutz-Mangel</p>
+                                        <p class="text-xs text-gray-500">Vor 2 Stunden</p>
                                     </div>
-                                    <div class="analysis-bar">
-                                        <div class="analysis-fill risk-critical" style="width: 85%"></div>
-                                    </div>
-                                    <p class="text-xs text-gray-600 mt-1">Feuchtigkeit 85% - Sofort abdichten</p>
                                 </div>
-                                <div>
-                                    <div class="flex justify-between items-center mb-2">
-                                        <span class="text-sm font-medium text-gray-700">Dachbereich</span>
-                                        <span class="status-badge status-warning">Warnung</span>
+                                <div class="flex items-start gap-3">
+                                    <div class="w-2 h-2 bg-blue-500 rounded-full mt-1.5"></div>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-medium text-gray-800">Mieter Einzug Wohnung 3A</p>
+                                        <p class="text-xs text-gray-500">Gestern</p>
                                     </div>
-                                    <div class="analysis-bar">
-                                        <div class="analysis-fill risk-high" style="width: 70%"></div>
-                                    </div>
-                                    <p class="text-xs text-gray-600 mt-1">Isolierung prüfen - Energieverlust</p>
                                 </div>
-                                <div>
-                                    <div class="flex justify-between items-center mb-2">
-                                        <span class="text-sm font-medium text-gray-700">Fassade</span>
-                                        <span class="status-badge status-warning">Mittel</span>
-                                    </div>
-                                    <div class="analysis-bar">
-                                        <div class="analysis-fill risk-medium" style="width: 45%"></div>
-                                    </div>
-                                    <p class="text-xs text-gray-600 mt-1">Kleine Risse - Überwachung</p>
-                                </div>
-                            </div>
-                            
-                            <div class="mt-6 p-4 bg-blue-50 rounded-xl border border-blue-200">
-                                <p class="text-sm font-semibold text-blue-900">Empfohlene Inspektion:</p>
-                                <p class="text-xs text-blue-700 mt-1">Keller, Dach, Heizungsraum</p>
-                                <p class="text-xs text-blue-600 mt-2">Termin: 15.02.2024</p>
-                            </div>
-                        </div>
-
-                        <!-- Quick Actions & Timeline -->
-                        <div class="space-y-6">
-                            <!-- Quick Actions -->
-                            <div class="card p-6">
-                                <h3 class="text-lg font-bold text-gray-900 mb-4">Schnellaktionen</h3>
-                                <div class="grid grid-cols-2 gap-3">
-                                    <button class="p-3 bg-blue-50 hover:bg-blue-100 rounded-lg text-center transition">
-                                        <span class="text-2xl">📅</span>
-                                        <p class="text-xs font-medium text-blue-700 mt-1">Inspektion</p>
-                                    </button>
-                                    <button class="p-3 bg-green-50 hover:bg-green-100 rounded-lg text-center transition">
-                                        <span class="text-2xl">📊</span>
-                                        <p class="text-xs font-medium text-green-700 mt-1">Bericht</p>
-                                    </button>
-                                    <button class="p-3 bg-purple-50 hover:bg-purple-100 rounded-lg text-center transition">
-                                        <span class="text-2xl">💰</span>
-                                        <p class="text-xs font-medium text-purple-700 mt-1">Angebot</p>
-                                    </button>
-                                    <button class="p-3 bg-orange-50 hover:bg-orange-100 rounded-lg text-center transition">
-                                        <span class="text-2xl">🔧</span>
-                                        <p class="text-xs font-medium text-orange-700 mt-1">Wartung</p>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <!-- Recent Activity -->
-                            <div class="card p-6">
-                                <h3 class="text-lg font-bold text-gray-900 mb-4">Letzte Aktivitäten</h3>
-                                <div class="space-y-3">
-                                    <div class="flex items-start gap-3">
-                                        <div class="w-2 h-2 bg-red-500 rounded-full mt-1.5"></div>
-                                        <div class="flex-1">
-                                            <p class="text-sm font-medium text-gray-800">Brandschutz-Mangel</p>
-                                            <p class="text-xs text-gray-500">Vor 2 Stunden</p>
-                                        </div>
-                                    </div>
-                                    <div class="flex items-start gap-3">
-                                        <div class="w-2 h-2 bg-blue-500 rounded-full mt-1.5"></div>
-                                        <div class="flex-1">
-                                            <p class="text-sm font-medium text-gray-800">Mieter Einzug Wohnung 3A</p>
-                                            <p class="text-xs text-gray-500">Gestern</p>
-                                        </div>
-                                    </div>
-                                    <div class="flex items-start gap-3">
-                                        <div class="w-2 h-2 bg-green-500 rounded-full mt-1.5"></div>
-                                        <div class="flex-1">
-                                            <p class="text-sm font-medium text-gray-800">Wartung abgeschlossen</p>
-                                            <p class="text-xs text-gray-500">15.01.2024</p>
-                                        </div>
+                                <div class="flex items-start gap-3">
+                                    <div class="w-2 h-2 bg-green-500 rounded-full mt-1.5"></div>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-medium text-gray-800">Wartung abgeschlossen</p>
+                                        <p class="text-xs text-gray-500">15.01.2024</p>
                                     </div>
                                 </div>
                             </div>
@@ -439,15 +371,10 @@
                 <!-- Units Tab -->
                 <div id="content-units" class="tab-content">
                     <div class="grid grid-cols-2 gap-6">
-                        <!-- Units Overview -->
                         <div class="card p-6">
                             <h3 class="text-lg font-bold text-gray-900 mb-4">Einheiten-Übersicht</h3>
-                            <div id="unitsGrid" class="space-y-6">
-                                <!-- Units will be generated here -->
-                            </div>
+                            <div id="unitsGrid" class="space-y-6"></div>
                         </div>
-
-                        <!-- Unit Details -->
                         <div class="card p-6">
                             <h3 class="text-lg font-bold text-gray-900 mb-4">Belegung & Details</h3>
                             <div class="space-y-4">
@@ -483,16 +410,18 @@
                         <div class="card p-6">
                             <h3 class="text-lg font-bold text-gray-900 mb-4">Standards & Verstöße</h3>
                             <div class="space-y-3">
-                                <!-- DIN/EN -->
-                                <div class="p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition cursor-pointer" onclick="toggleAccordion('din')">
+                                <div class="p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition cursor-pointer"
+                                     onclick="toggleAccordion('din')">
                                     <div class="flex justify-between items-center">
                                         <div class="flex items-center gap-3">
                                             <span class="w-2 h-2 bg-red-500 rounded-full"></span>
                                             <span class="font-semibold text-gray-800">DIN/EN 🇩🇪🇪🇺</span>
                                             <span class="status-badge status-critical">4 Verstöße</span>
                                         </div>
-                                        <svg class="w-5 h-5 text-gray-500 transform transition-transform" id="din-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                        <svg class="w-5 h-5 text-gray-500 transform transition-transform"
+                                             id="din-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                  d="M19 9l-7 7-7-7"/>
                                         </svg>
                                     </div>
                                 </div>
@@ -505,16 +434,18 @@
                                     </div>
                                 </div>
 
-                                <!-- ISO -->
-                                <div class="p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition cursor-pointer" onclick="toggleAccordion('iso')">
+                                <div class="p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition cursor-pointer"
+                                     onclick="toggleAccordion('iso')">
                                     <div class="flex justify-between items-center">
                                         <div class="flex items-center gap-3">
                                             <span class="w-2 h-2 bg-yellow-500 rounded-full"></span>
                                             <span class="font-semibold text-gray-800">ISO</span>
                                             <span class="status-badge status-warning">2 Issues</span>
                                         </div>
-                                        <svg class="w-5 h-5 text-gray-500 transform transition-transform" id="iso-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                        <svg class="w-5 h-5 text-gray-500 transform transition-transform"
+                                             id="iso-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                  d="M19 9l-7 7-7-7"/>
                                         </svg>
                                     </div>
                                 </div>
@@ -546,7 +477,6 @@
                 <!-- Costs Tab -->
                 <div id="content-costs" class="tab-content">
                     <div class="grid grid-cols-3 gap-6">
-                        <!-- Immediate -->
                         <div class="card p-6 border-2 border-green-200">
                             <div class="h-2 bg-green-500 rounded-t-xl -mx-6 -mt-6 mb-4"></div>
                             <h4 class="font-bold text-green-700 mb-2">Sofortige Behebung</h4>
@@ -557,12 +487,12 @@
                                 <li>• Dachverankerung: €12.000</li>
                                 <li>• Kleinreparaturen: €8.000</li>
                             </ul>
-                            <button class="w-full mt-4 bg-green-600 text-white py-2 rounded-lg font-semibold hover:bg-green-700 transition">
+                            <button
+                                class="w-full mt-4 bg-green-600 text-white py-2 rounded-lg font-semibold hover:bg-green-700 transition">
                                 Angebot anfordern
                             </button>
                         </div>
 
-                        <!-- Preventive -->
                         <div class="card p-6 border-2 border-blue-200">
                             <div class="h-2 bg-blue-500 rounded-t-xl -mx-6 -mt-6 mb-4"></div>
                             <h4 class="font-bold text-blue-700 mb-2">Präventive Sanierung</h4>
@@ -574,12 +504,12 @@
                                 <li>• Fenster: €18.000</li>
                                 <li>• Elektrik: €12.000</li>
                             </ul>
-                            <button class="w-full mt-4 bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition">
+                            <button
+                                class="w-full mt-4 bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition">
                                 Beratung buchen
                             </button>
                         </div>
 
-                        <!-- Delayed -->
                         <div class="card p-6 border-2 border-red-200">
                             <div class="h-2 bg-red-500 rounded-t-xl -mx-6 -mt-6 mb-4"></div>
                             <h4 class="font-bold text-red-700 mb-2">Bei Verzögerung (12 Mon.)</h4>
@@ -603,9 +533,12 @@
                     <div class="grid grid-cols-2 gap-6">
                         <div class="card p-6">
                             <h3 class="text-lg font-bold text-gray-900 mb-4">Dokumente hochladen</h3>
-                            <div class="upload-zone rounded-xl p-8 text-center cursor-pointer" onclick="document.getElementById('fileInput').click()">
-                                <svg class="w-12 h-12 mx-auto mb-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                            <div class="upload-zone rounded-xl p-8 text-center cursor-pointer"
+                                 onclick="document.getElementById('fileInput').click()">
+                                <svg class="w-12 h-12 mx-auto mb-3 text-gray-400" fill="none" stroke="currentColor"
+                                     viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                          d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
                                 </svg>
                                 <p class="text-sm font-medium text-gray-700">Dateien hier ablegen</p>
                                 <p class="text-xs text-gray-500 mt-1">PDF, Word, Excel, Bilder</p>
@@ -627,7 +560,8 @@
                                     </div>
                                     <button class="text-blue-600 hover:text-blue-700">
                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                  d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
                                         </svg>
                                     </button>
                                 </div>
@@ -641,7 +575,8 @@
                                     </div>
                                     <button class="text-blue-600 hover:text-blue-700">
                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                  d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
                                         </svg>
                                     </button>
                                 </div>
@@ -649,359 +584,379 @@
                         </div>
                     </div>
                 </div>
+
             </div>
-        </main>
+        </div>
+    </main>
 
-        <!-- Create Building Modal -->
-        <div id="createModal" class="hidden fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-            <div class="card max-w-2xl w-full p-8">
-                <h2 class="text-2xl font-bold mb-6 text-gray-900">Neues Gebäude anlegen</h2>
-                
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Straße & Hausnummer</label>
-                        <input type="text" id="newStreet" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Stadt</label>
-                        <input type="text" id="newCity" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">PLZ</label>
-                        <input type="text" id="newZip" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Gebäudetyp</label>
-                        <select id="newType" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
-                            <option value="apartment">Mehrfamilienhaus</option>
-                            <option value="office">Bürogebäude</option>
-                            <option value="residential">Wohnanlage</option>
-                            <option value="commercial">Gewerbe</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Baujahr</label>
-                        <input type="number" id="newYear" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Stockwerke</label>
-                        <input type="number" id="newFloors" value="5" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Wohneinheiten</label>
-                        <input type="number" id="newUnits" value="12" placeholder="z.B. 12" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Durchschn. Größe (m²)</label>
-                        <input type="number" id="newAvgSize" value="85" placeholder="z.B. 85" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    </div>
-                </div>
+    <!-- Create Building Modal -->
+    <div id="createModal"
+         class="hidden fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+        <div class="card max-w-2xl w-full p-8">
+            <h2 class="text-2xl font-bold mb-6 text-gray-900">Neues Gebäude anlegen</h2>
 
-                <div class="flex gap-3 mt-8">
-                    <button onclick="hideCreateModal()" class="flex-1 px-6 py-3 border border-gray-300 rounded-lg font-semibold text-gray-700 hover:bg-gray-50 transition">
-                        Abbrechen
-                    </button>
-                    <button onclick="createBuilding()" class="flex-1 bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
-                        Gebäude erstellen
-                    </button>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Straße & Hausnummer</label>
+                    <input type="text" id="newStreet"
+                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Stadt</label>
+                    <input type="text" id="newCity"
+                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">PLZ</label>
+                    <input type="text" id="newZip"
+                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Gebäudetyp</label>
+                    <select id="newType"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="apartment">Mehrfamilienhaus</option>
+                        <option value="office">Bürogebäude</option>
+                        <option value="residential">Wohnanlage</option>
+                        <option value="commercial">Gewerbe</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Baujahr</label>
+                    <input type="number" id="newYear"
+                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Stockwerke</label>
+                    <input type="number" id="newFloors" value="5"
+                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Wohneinheiten</label>
+                    <input type="number" id="newUnits" value="12"
+                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Durchschn. Größe (m²)</label>
+                    <input type="number" id="newAvgSize" value="85"
+                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+            </div>
+
+            <div class="flex gap-3 mt-8">
+                <button onclick="hideCreateModal()"
+                        class="flex-1 px-6 py-3 border border-gray-300 rounded-lg font-semibold text-gray-700 hover:bg-gray-50 transition">
+                    Abbrechen
+                </button>
+                <button onclick="createBuilding()"
+                        class="flex-1 bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+                    Gebäude erstellen
+                </button>
             </div>
         </div>
     </div>
+</div>
 
-    <script>
-        // Global Data
-        let buildings = [
-            {
-                id: 1,
-                address: 'Kurfürstendamm 234, 10719 Berlin',
-                type: 'apartment',
-                typeName: 'Mehrfamilienhaus',
-                floors: 6,
-                year: 1992,
-                units: 24,
-                avgSize: 85,
-                occupancy: 22,
-                score: 74,
-                monthlyRent: 48000,
-                files: []
-            },
-            {
-                id: 2,
-                address: 'Prenzlauer Berg 45, 10405 Berlin',
-                type: 'residential',
-                typeName: 'Wohnanlage',
-                floors: 4,
-                year: 2010,
-                units: 16,
-                avgSize: 75,
-                occupancy: 16,
-                score: 85,
-                monthlyRent: 32000,
-                files: []
-            }
-        ];
-        let currentBuilding = null;
-        let currentLang = 'de';
+<script>
+    // Global Data
+    let buildings = [
+        {
+            id: 1,
+            address: 'Kurfürstendamm 234, 10719 Berlin',
+            type: 'apartment',
+            typeName: 'Mehrfamilienhaus',
+            floors: 6,
+            year: 1992,
+            units: 24,
+            avgSize: 85,
+            occupancy: 22,
+            score: 74,
+            monthlyRent: 48000,
+            files: []
+        },
+        {
+            id: 2,
+            address: 'Prenzlauer Berg 45, 10405 Berlin',
+            type: 'residential',
+            typeName: 'Wohnanlage',
+            floors: 4,
+            year: 2010,
+            units: 16,
+            avgSize: 75,
+            occupancy: 16,
+            score: 85,
+            monthlyRent: 32000,
+            files: []
+        }
+    ];
+    let currentBuilding = null;
+    let currentLang = 'de';
 
-        // Initialize
-        document.addEventListener('DOMContentLoaded', function() {
-            renderBuildingsList();
-        });
+    window.addEventListener('load', function () {
+        console.log("NORM Intelligence Platform – init");
+        renderBuildingsList();
+    });
 
-        // Generate 3D Building with Interactive Floors
-        function generate3DBuilding(building) {
-            const floors = building.floors;
-            const colorClass = getBuildingColorClass(building.type);
-            const unitsPerFloor = Math.ceil(building.units / floors);
-            
-            let html = '<div class="building-3d" style="width: 260px; margin: 0 auto;">';
-            
-            // Roof
-            html += `<div class="${colorClass} shadow-xl" style="width: 0; height: 0; border-left: 130px solid transparent; border-right: 130px solid transparent; border-bottom: 45px solid; margin: 0 auto; opacity: 0.95;"></div>`;
-            
-            // Floors
-            for(let i = floors - 1; i >= 0; i--) {
-                const floorName = i === 0 ? 'EG' : `${i}.OG`;
-                const floorUnits = i === 0 ? `${unitsPerFloor} Einheiten` : `${unitsPerFloor} Wohnungen`;
-                
-                html += `
-                    <div class="floor-3d ${colorClass} rounded-lg shadow-md" 
-                         style="height: 45px; margin: 5px 0; opacity: ${0.95 - (i * 0.02)}; position: relative; display: flex; align-items: center; justify-content: space-between; padding: 0 15px;">
-                        <span style="color: white; font-weight: 600; font-size: 13px;">
-                            ${floorName}
-                        </span>
-                        <span style="color: rgba(255,255,255,0.9); font-size: 11px;">
-                            ${floorUnits}
-                        </span>
-                    </div>
-                `;
-            }
-            
-            // Basement
+    function generate3DBuilding(building) {
+        const floors = building.floors;
+        const colorClass = getBuildingColorClass(building.type);
+        const unitsPerFloor = Math.ceil(building.units / floors);
+
+        let html = '<div class="building-3d" style="width: 260px; margin: 0 auto;">';
+
+        html += `<div class="${colorClass} shadow-xl" style="width: 0; height: 0; border-left: 130px solid transparent; border-right: 130px solid transparent; border-bottom: 45px solid; margin: 0 auto; opacity: 0.95;"></div>`;
+
+        for (let i = floors - 1; i >= 0; i--) {
+            const floorName = i === 0 ? 'EG' : `${i}.OG`;
+            const floorUnits = i === 0 ? `${unitsPerFloor} Einheiten` : `${unitsPerFloor} Wohnungen`;
+
             html += `
-                <div class="floor-3d bg-gray-600 rounded-lg shadow-md" 
-                     style="height: 40px; margin: 5px 0; opacity: 0.7; position: relative; display: flex; align-items: center; justify-content: center;">
-                    <span style="color: white; font-weight: 600; font-size: 12px;">
-                        KG - Technik/Keller
+                <div class="floor-3d ${colorClass} rounded-lg shadow-md"
+                     style="height: 45px; margin: 5px 0; opacity: ${0.95 - (i * 0.02)}; position: relative; display: flex; align-items: center; justify-content: space-between; padding: 0 15px;">
+                    <span style="color: white; font-weight: 600; font-size: 13px;">
+                        ${floorName}
+                    </span>
+                    <span style="color: rgba(255,255,255,0.9); font-size: 11px;">
+                        ${floorUnits}
                     </span>
                 </div>
             `;
-            
-            html += '</div>';
+        }
+
+        html += `
+            <div class="floor-3d bg-gray-600 rounded-lg shadow-md"
+                 style="height: 40px; margin: 5px 0; opacity: 0.7; position: relative; display: flex; align-items: center; justify-content: center;">
+                <span style="color: white; font-weight: 600; font-size: 12px;">
+                    KG - Technik/Keller
+                </span>
+            </div>
+        `;
+
+        html += '</div>';
+        html += `
+            <div class="mt-6 text-center">
+                <p class="text-lg font-bold text-gray-900">${building.typeName}</p>
+                <div class="flex justify-center gap-6 mt-2">
+                    <div>
+                        <p class="text-2xl font-bold text-gray-900">${building.units}</p>
+                        <p class="text-xs text-gray-500">Einheiten</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-bold text-green-600">${Math.round(building.occupancy / building.units * 100)}%</p>
+                        <p class="text-xs text-gray-500">Belegt</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-bold text-blue-600">${building.avgSize}m²</p>
+                        <p class="text-xs text-gray-500">Ø Größe</p>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        return html;
+    }
+
+    function generateUnitsGrid(building) {
+        let html = '';
+
+        for (let floor = building.floors - 1; floor >= 0; floor--) {
+            const floorName = floor === 0 ? 'Erdgeschoss' : `${floor}. Obergeschoss`;
+            const unitsPerFloor = Math.ceil(building.units / building.floors);
+
             html += `
-                <div class="mt-6 text-center">
-                    <p class="text-lg font-bold text-gray-900">${building.typeName}</p>
-                    <div class="flex justify-center gap-6 mt-2">
-                        <div>
-                            <p class="text-2xl font-bold text-gray-900">${building.units}</p>
-                            <p class="text-xs text-gray-500">Einheiten</p>
-                        </div>
-                        <div>
-                            <p class="text-2xl font-bold text-green-600">${Math.round(building.occupancy/building.units*100)}%</p>
-                            <p class="text-xs text-gray-500">Belegt</p>
-                        </div>
-                        <div>
-                            <p class="text-2xl font-bold text-blue-600">${building.avgSize}m²</p>
-                            <p class="text-xs text-gray-500">Ø Größe</p>
-                        </div>
-                    </div>
-                </div>
+                <div class="mb-6">
+                    <h4 class="font-semibold text-gray-700 mb-3">${floorName}</h4>
+                    <div class="unit-grid">
             `;
-            
-            return html;
-        }
 
-        // Generate Units Grid
-        function generateUnitsGrid(building) {
-            let html = '';
-            
-            for(let floor = building.floors - 1; floor >= 0; floor--) {
-                const floorName = floor === 0 ? 'Erdgeschoss' : `${floor}. Obergeschoss`;
-                const unitsPerFloor = Math.ceil(building.units / building.floors);
-                
+            for (let unit = 1; unit <= unitsPerFloor; unit++) {
+                const unitNumber = floor === 0 ? unit : `${floor}${String.fromCharCode(64 + unit)}`;
+                const isOccupied = Math.random() > 0.15;
+
                 html += `
-                    <div class="mb-6">
-                        <h4 class="font-semibold text-gray-700 mb-3">${floorName}</h4>
-                        <div class="unit-grid">
-                `;
-                
-                for(let unit = 1; unit <= unitsPerFloor; unit++) {
-                    const unitNumber = floor === 0 ? unit : `${floor}${String.fromCharCode(64 + unit)}`;
-                    const isOccupied = Math.random() > 0.15;
-                    
-                    html += `
-                        <div class="unit-box ${isOccupied ? 'occupied' : 'vacant'}">
-                            <p class="font-semibold">${unitNumber}</p>
-                            <p class="text-xs">${building.avgSize}m²</p>
-                        </div>
-                    `;
-                }
-                
-                html += `
-                        </div>
+                    <div class="unit-box ${isOccupied ? 'occupied' : 'vacant'}">
+                        <p class="font-semibold">${unitNumber}</p>
+                        <p class="text-xs">${building.avgSize}m²</p>
                     </div>
                 `;
             }
-            
-            return html;
-        }
 
-        // Get Building Color Class
-        function getBuildingColorClass(type) {
-            const colorMap = {
-                'office': 'building-office',
-                'residential': 'building-residential',
-                'house': 'building-house',
-                'apartment': 'building-apartment',
-                'commercial': 'building-commercial',
-                'industrial': 'building-industrial'
-            };
-            return colorMap[type] || 'building-apartment';
-        }
-
-        // Render Buildings List
-        function renderBuildingsList() {
-            const container = document.getElementById('buildingsList');
-            container.innerHTML = buildings.map(building => `
-                <div onclick="showBuildingDetail(${building.id})" class="card card-hover p-6 cursor-pointer">
-                    ${generate3DBuilding(building)}
-                    <div class="mt-6">
-                        <h3 class="font-bold text-lg text-gray-900">${building.address}</h3>
-                        <div class="mt-4 grid grid-cols-2 gap-4">
-                            <div>
-                                <p class="text-sm text-gray-500">Compliance</p>
-                                <p class="text-2xl font-bold ${building.score >= 80 ? 'text-green-600' : building.score >= 60 ? 'text-yellow-600' : 'text-red-600'}">${building.score}%</p>
-                            </div>
-                            <div>
-                                <p class="text-sm text-gray-500">Mieteinnahmen</p>
-                                <p class="text-2xl font-bold text-gray-900">€${(building.monthlyRent/1000).toFixed(0)}K</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        // Show Building Detail
-        function showBuildingDetail(id) {
-            currentBuilding = buildings.find(b => b.id === id);
-            if(!currentBuilding) return;
-
-            document.getElementById('buildingsList').style.display = 'none';
-            document.getElementById('buildingDetail').style.display = 'block';
-            
-            // Update metrics
-            document.getElementById('totalUnits').textContent = currentBuilding.units;
-            document.getElementById('complianceScore').textContent = currentBuilding.score + '%';
-            
-            // Update 3D visualization
-            document.getElementById('building3D').innerHTML = generate3DBuilding(currentBuilding);
-            
-            // Update building info
-            document.getElementById('buildingInfo').innerHTML = `
-                <div class="space-y-3">
-                    <div>
-                        <p class="text-sm text-gray-500">Adresse</p>
-                        <p class="font-semibold text-gray-900">${currentBuilding.address}</p>
-                    </div>
-                    <div>
-                        <p class="text-sm text-gray-500">Baujahr</p>
-                        <p class="font-semibold text-gray-900">${currentBuilding.year}</p>
-                    </div>
-                    <div>
-                        <p class="text-sm text-gray-500">Gesamtfläche</p>
-                        <p class="font-semibold text-gray-900">${currentBuilding.units * currentBuilding.avgSize} m²</p>
+            html += `
                     </div>
                 </div>
             `;
-            
-            // Update units grid
-            document.getElementById('unitsGrid').innerHTML = generateUnitsGrid(currentBuilding);
         }
 
-        // Back to list
-        function showBuildingsList() {
-            document.getElementById('buildingsList').style.display = 'grid';
-            document.getElementById('buildingDetail').style.display = 'none';
-            currentBuilding = null;
+        return html;
+    }
+
+    function getBuildingColorClass(type) {
+        const colorMap = {
+            'office': 'building-office',
+            'residential': 'building-residential',
+            'house': 'building-house',
+            'apartment': 'building-apartment',
+            'commercial': 'building-commercial',
+            'industrial': 'building-industrial'
+        };
+        return colorMap[type] || 'building-apartment';
+    }
+
+    function renderBuildingsList() {
+        const container = document.getElementById('buildingsList');
+        if (!container) return;
+        container.innerHTML = buildings.map(building => `
+            <div onclick="showBuildingDetail(${building.id})" class="card card-hover p-6 cursor-pointer">
+                ${generate3DBuilding(building)}
+                <div class="mt-6">
+                    <h3 class="font-bold text-lg text-gray-900">${building.address}</h3>
+                    <div class="mt-4 grid grid-cols-2 gap-4">
+                        <div>
+                            <p class="text-sm text-gray-500">Compliance</p>
+                            <p class="text-2xl font-bold ${
+                                building.score >= 80 ? 'text-green-600' :
+                                    building.score >= 60 ? 'text-yellow-600' : 'text-red-600'
+                            }">${building.score}%</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Mieteinnahmen</p>
+                            <p class="text-2xl font-bold text-gray-900">€${(building.monthlyRent / 1000).toFixed(0)}K</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function showBuildingDetail(id) {
+        currentBuilding = buildings.find(b => b.id === id);
+        if (!currentBuilding) return;
+
+        document.getElementById('buildingsList').style.display = 'none';
+        const detail = document.getElementById('buildingDetail');
+        detail.classList.remove('hidden');
+        detail.style.display = 'block';
+
+        document.getElementById('totalUnits').textContent = currentBuilding.units;
+        document.getElementById('complianceScore').textContent = currentBuilding.score + '%';
+
+        document.getElementById('building3D').innerHTML = generate3DBuilding(currentBuilding);
+        document.getElementById('buildingInfo').innerHTML = `
+            <div class="space-y-3">
+                <div>
+                    <p class="text-sm text-gray-500">Adresse</p>
+                    <p class="font-semibold text-gray-900">${currentBuilding.address}</p>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-500">Baujahr</p>
+                    <p class="font-semibold text-gray-900">${currentBuilding.year}</p>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-500">Gesamtfläche</p>
+                    <p class="font-semibold text-gray-900">${currentBuilding.units * currentBuilding.avgSize} m²</p>
+                </div>
+            </div>
+        `;
+
+        document.getElementById('unitsGrid').innerHTML = generateUnitsGrid(currentBuilding);
+    }
+
+    function showBuildingsList() {
+        document.getElementById('buildingsList').style.display = 'grid';
+        const detail = document.getElementById('buildingDetail');
+        detail.style.display = 'none';
+        detail.classList.add('hidden');
+        currentBuilding = null;
+    }
+
+    function switchTab(tabName) {
+        document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+        document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+
+        const content = document.getElementById(`content-${tabName}`);
+        const tabBtn = document.getElementById(`tab-${tabName}`);
+        if (content) content.classList.add('active');
+        if (tabBtn) tabBtn.classList.add('active');
+    }
+
+    function showCreateModal() {
+        document.getElementById('createModal').style.display = 'flex';
+    }
+
+    function hideCreateModal() {
+        document.getElementById('createModal').style.display = 'none';
+    }
+
+    function createBuilding() {
+        const units = parseInt(document.getElementById('newUnits').value || '0', 10);
+        const avgSize = parseInt(document.getElementById('newAvgSize').value || '0', 10);
+
+        const newBuilding = {
+            id: buildings.length + 1,
+            address: `${document.getElementById('newStreet').value}, ${document.getElementById('newZip').value} ${document.getElementById('newCity').value}`,
+            type: document.getElementById('newType').value,
+            typeName: document.getElementById('newType').options[document.getElementById('newType').selectedIndex].text,
+            floors: parseInt(document.getElementById('newFloors').value || '1', 10),
+            year: parseInt(document.getElementById('newYear').value || '0', 10),
+            units: units,
+            avgSize: avgSize,
+            occupancy: Math.floor(units * 0.9),
+            score: Math.floor(Math.random() * 40) + 50,
+            monthlyRent: units * avgSize * 25,
+            files: []
+        };
+
+        buildings.push(newBuilding);
+        renderBuildingsList();
+        hideCreateModal();
+    }
+
+    function setLanguage(lang) {
+        currentLang = lang;
+        document.getElementById('lang-de').className = lang === 'de'
+            ? 'px-3 py-1 rounded bg-white/20 text-white text-sm font-medium transition'
+            : 'px-3 py-1 rounded text-white/60 text-sm font-medium transition';
+        document.getElementById('lang-en').className = lang === 'en'
+            ? 'px-3 py-1 rounded bg-white/20 text-white text-sm font-medium transition'
+            : 'px-3 py-1 rounded text-white/60 text-sm font-medium transition';
+    }
+
+    function toggleAccordion(id) {
+        const content = document.getElementById(id + '-content');
+        const arrow = document.getElementById(id + '-arrow');
+
+        if (!content || !arrow) return;
+
+        if (content.classList.contains('open')) {
+            content.classList.remove('open');
+            arrow.style.transform = 'rotate(0deg)';
+        } else {
+            content.classList.add('open');
+            arrow.style.transform = 'rotate(180deg)';
+        }
+    }
+
+    function handleFileSelect(e) {
+        const files = Array.from(e.target.files || []);
+        const list = document.getElementById('filesList');
+        if (!list) return;
+
+        if (files.length === 0) {
+            list.innerHTML = '<p class="text-xs text-gray-500">Keine Dateien ausgewählt.</p>';
+            return;
         }
 
-        // Tab Switching
-        function switchTab(tabName) {
-            // Hide all tabs
-            document.querySelectorAll('.tab-content').forEach(tab => {
-                tab.classList.remove('active');
-            });
-            document.querySelectorAll('.tab-button').forEach(btn => {
-                btn.classList.remove('active');
-            });
-            
-            // Show selected tab
-            document.getElementById(`content-${tabName}`).classList.add('active');
-            document.getElementById(`tab-${tabName}`).classList.add('active');
-        }
-
-        // Modal Functions
-        function showCreateModal() {
-            document.getElementById('createModal').style.display = 'flex';
-        }
-
-        function hideCreateModal() {
-            document.getElementById('createModal').style.display = 'none';
-        }
-
-        // Create Building
-        function createBuilding() {
-            const newBuilding = {
-                id: buildings.length + 1,
-                address: `${document.getElementById('newStreet').value}, ${document.getElementById('newZip').value} ${document.getElementById('newCity').value}`,
-                type: document.getElementById('newType').value,
-                typeName: document.getElementById('newType').options[document.getElementById('newType').selectedIndex].text,
-                floors: parseInt(document.getElementById('newFloors').value),
-                year: parseInt(document.getElementById('newYear').value),
-                units: parseInt(document.getElementById('newUnits').value),
-                avgSize: parseInt(document.getElementById('newAvgSize').value),
-                occupancy: Math.floor(parseInt(document.getElementById('newUnits').value) * 0.9),
-                score: Math.floor(Math.random() * 40) + 50,
-                monthlyRent: parseInt(document.getElementById('newUnits').value) * parseInt(document.getElementById('newAvgSize').value) * 25,
-                files: []
-            };
-            
-            buildings.push(newBuilding);
-            renderBuildingsList();
-            hideCreateModal();
-        }
-
-        // Language
-        function setLanguage(lang) {
-            currentLang = lang;
-            document.getElementById('lang-de').className = lang === 'de' ? 
-                'px-3 py-1 rounded bg-white/20 text-white text-sm font-medium transition' : 
-                'px-3 py-1 rounded text-white/60 text-sm font-medium transition';
-            document.getElementById('lang-en').className = lang === 'en' ? 
-                'px-3 py-1 rounded bg-white/20 text-white text-sm font-medium transition' : 
-                'px-3 py-1 rounded text-white/60 text-sm font-medium transition';
-        }
-
-        // Accordion
-        function toggleAccordion(id) {
-            const content = document.getElementById(id + '-content');
-            const arrow = document.getElementById(id + '-arrow');
-            
-            if(content.classList.contains('open')) {
-                content.classList.remove('open');
-                arrow.style.transform = 'rotate(0deg)';
-            } else {
-                content.classList.add('open');
-                arrow.style.transform = 'rotate(180deg)';
-            }
-        }
-
-        // File handling
-        function handleFileSelect(e) {
-            // Handle file upload
-        }
-    </script>
+        list.innerHTML = files.map(f => `
+            <div class="p-2 bg-gray-50 rounded flex items-center justify-between text-sm">
+                <div>
+                    <p class="font-medium text-gray-800">${f.name}</p>
+                    <p class="text-xs text-gray-500">${(f.size / 1024).toFixed(1)} KB</p>
+                </div>
+                <span class="text-xs text-gray-400">${f.type || 'unbekannt'}</span>
+            </div>
+        `).join('');
+    }
+</script>
 </body>
 </html>
+
